@@ -8,6 +8,6 @@ while read -r line; do
 		kver="${line#'usr/lib/modules/'}"
 		kver="${kver%'/pkgbase'}"
 		echo "--> Building UKI for ${pkgbase} (${kver})"
-		dracut "${args[@]}" --uefi "/efi/EFI/Linux/arch-${pkgbase}.efi" --kver "$kver"
+		dracut "${args[@]}" --uefi "/efi/EFI/ArchLinux/arch-${pkgbase}.efi" --kver "$kver"
 	fi
 done
