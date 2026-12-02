@@ -119,16 +119,19 @@ if [[ $(id -u) -ne 0 ]]; then
         fi
     fi
 
-    # shh-agent key utility when so you do not have to enter password
-    # on each git push if using passphrase for keys
+    # ssh-agent key utility so you only enter your key password once
+    # starts the agent but doesn't load the key until first git push
+    #     # Requires this in ~/.ssh/config for key to load on first git push
+    #
+    #   Host github.com
+    #       IdentityFile ~/.ssh/id_ed25519
+    #       AddKeysToAgent yes
     if command -v keychain &>/dev/null && [[ $(id -u) -ne 0 ]]; then
-        if [[ $(keychain -l) == "The agent has no identities." ]]; then
-            command -v fastfetch &>/dev/null && fastfetch
-            eval "$(keychain --lockwait 0 --eval id_ed25519)"
-        else
-            eval "$(keychain --quiet --eval id_ed25519)"
-        fi
+        eval "$(keychain --quiet --eval --noask)"
     fi
+
+    # fastfetch
+    command -v fastfetch &>/dev/null && fastfetch
 
     # faster debug symbols server
     export DEBUGINFOD_URLS="https://debuginfod.elfutils.org/"
@@ -206,3 +209,4 @@ else
     done
 
 fi
+export PATH="$HOME/.local/bin:$PATH"
