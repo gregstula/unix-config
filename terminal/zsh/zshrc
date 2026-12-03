@@ -130,9 +130,6 @@ if [[ $(id -u) -ne 0 ]]; then
         eval "$(keychain --quiet --eval --noask)"
     fi
 
-    # fastfetch
-    command -v fastfetch &>/dev/null && fastfetch
-
     # faster debug symbols server
     export DEBUGINFOD_URLS="https://debuginfod.elfutils.org/"
 
