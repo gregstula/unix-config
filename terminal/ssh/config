@@ -1,0 +1,6 @@
+# add key to ssh-agent on first use so you only
+# get asked for the passphrase on first git push
+# (keychain in zshrc starts the agent but doesn't load the key)
+Host github.com
+    IdentityFile ~/.ssh/id_ed25519
+    AddKeysToAgent yes
