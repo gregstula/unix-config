@@ -80,11 +80,21 @@ remove_old ${XDG_CONFIG_HOME}/nvim
 link_new ${dotfiles}/nvim ${XDG_CONFIG_HOME}/nvim
 
 remove_old ${XDG_CONFIG_HOME}/ghostty
-link_new ${dotfiles}/ghostty  ${XDG_CONFIG_HOME}/ghostty
+link_new ${dotfiles}/ghostty ${XDG_CONFIG_HOME}/ghostty
 
 # Konsole themes
 remove_old ${XDG_DATA_HOME}/konsole
 link_new ${dotfiles}/konsole ${XDG_DATA_HOME}/konsole
+
+# ssh config so keychain only asks for key password on first git push
+# .ssh only exists after ssh-keygen and you need that for github anyway
+# so just warn and skip if it's not there yet
+if [[ -d ${HOME}/.ssh ]]; then
+    remove_old ${HOME}/.ssh/config
+    link_new ${dotfiles}/ssh/config ${HOME}/.ssh/config
+else
+    msg+="%F{yellow}~/.ssh not found, rerun this script after running ssh-keygen%f"
+fi
 
 # Print message
 # -a print arguments with the column incrementing first. Only useful with the -c and -C options.
@@ -110,4 +120,3 @@ if [[ $UID -ne 0 ]]; then
         echo "All good!"
     fi
 fi
-
